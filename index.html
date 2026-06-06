@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian Luft — Delineante Proyectista</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1E90FF;
+    --bg: #0b0e13;
+    --bg2: #111520;
+    --bg3: #161c2a;
+    --border: rgba(30, 144, 255, 0.18);
+    --border-strong: rgba(30, 144, 255, 0.45);
+    --text: #e8edf5;
+    --text-muted: #6a7a99;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Barlow', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(30,144,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(30,144,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem; background: rgba(11,14,19,0.88);
+    backdrop-filter: blur(8px); border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--blue); letter-spacing: 0.08em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--text-muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+  section { position: relative; z-index: 1; }
+
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 6rem 2.5rem 4rem; max-width: 900px; margin: 0 auto; }
+  .hero-tag { font-family: var(--mono); font-size: 12px; color: var(--blue); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-tag::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--blue); }
+  h1 { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .name-highlight { color: var(--blue); }
+  .hero-sub { font-size: 1.1rem; color: var(--text-muted); max-width: 500px; margin-bottom: 2.5rem; line-height: 1.8; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--mono); font-size: 13px; color: var(--blue); border: 1px solid var(--border-strong); padding: 0.75rem 1.5rem; text-decoration: none; letter-spacing: 0.05em; transition: background 0.2s; }
+  .hero-cta:hover { background: rgba(30,144,255,0.08); }
+  .hero-cta svg { width: 14px; height: 14px; }
+  .hero-scroll { position: absolute; bottom: 2.5rem; left: 2.5rem; font-family: var(--mono); font-size: 11px; color: var(--text-muted); writing-mode: vertical-rl; letter-spacing: 0.12em; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-scroll::after { content: ''; display: block; width: 1px; height: 40px; background: var(--border-strong); }
+
+  .section-inner { max-width: 900px; margin: 0 auto; padding: 5rem 2.5rem; }
+  .section-label { font-family: var(--mono); font-size: 11px; color: var(--blue); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--blue); }
+  h2 { font-size: 2rem; font-weight: 600; margin-bottom: 2.5rem; letter-spacing: -0.02em; }
+
+  #sobre { background: var(--bg2); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.85; }
+  .skills-block { display: flex; flex-direction: column; gap: 0.75rem; }
+  .skill-row { display: flex; align-items: center; gap: 1rem; font-family: var(--mono); font-size: 12px; }
+  .skill-name { color: var(--text-muted); width: 100px; flex-shrink: 0; letter-spacing: 0.05em; }
+  .skill-bar-wrap { flex: 1; height: 2px; background: rgba(30,144,255,0.12); position: relative; }
+  .skill-bar { position: absolute; top: 0; left: 0; bottom: 0; background: var(--blue); }
+  .skill-level { color: var(--blue); width: 20px; text-align: right; flex-shrink: 0; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--bg2); border: 0.5px solid var(--border); transition: border-color 0.25s, transform 0.25s; position: relative; }
+  .project-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+  .project-img { width: 100%; aspect-ratio: 16/9; background: var(--bg3); display: flex; align-items: center; justify-content: center; border-bottom: 0.5px solid var(--border); }
+  .project-img svg { width: 48px; height: 48px; opacity: 0.2; }
+  .project-body { padding: 1.25rem; }
+  .project-type { font-family: var(--mono); font-size: 10px; color: var(--blue); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .project-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .project-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tool-tag { font-family: var(--mono); font-size: 10px; color: var(--text-muted); border: 0.5px solid var(--border); padding: 2px 8px; letter-spacing: 0.05em; }
+  .corner-accent { position: absolute; width: 20px; height: 20px; border-color: var(--border-strong); border-style: solid; }
+  .corner-accent.tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
+  .corner-accent.br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+  #contacto { background: var(--bg2); border-top: 0.5px solid var(--border); }
+  .contact-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; font-family: var(--mono); font-size: 13px; color: var(--text-muted); }
+  .contact-icon { width: 36px; height: 36px; border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--blue); flex-shrink: 0; }
+  .contact-icon svg { width: 16px; height: 16px; }
+  footer { position: relative; z-index: 1; text-align: center; padding: 2rem; font-family: var(--mono); font-size: 11px; color: var(--text-muted); border-top: 0.5px solid var(--border); letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">CL — DELINEANTE PROYECTISTA</span>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-tag">Técnico Superior en Edificación y Obra Civil</div>
+  <h1>Hola, soy<br><span class="name-highlight">Christian Luft</span></h1>
+  <p class="hero-sub">Delineante proyectista especializado en documentación técnica completa para proyectos de edificación residencial — desde proyecto básico hasta ejecución de obra.</p>
+  <a href="#proyectos" class="hero-cta">
+    Ver proyectos
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+  </a>
+  <span class="hero-scroll">Scroll</span>
+</section>
+
+<section id="sobre">
+  <div class="section-inner">
+    <div class="section-label">Sobre mí</div>
+    <h2>Formación & Herramientas</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Técnico Superior en Proyectos de Edificación y Obra Civil. Me especializo en la elaboración de documentación gráfica completa: desde el proyecto básico hasta los planos de ejecución y replanteo de obra.</p>
+        <p>Trabajo con AutoCAD como herramienta principal, produciendo plantas, alzados, secciones, cotas y replanteos de estructura — pilares, huecos, perímetro y tabiquería interior y exterior. El cálculo de estructuras e instalaciones se coordina con empresas especializadas.</p>
+      </div>
+      <div class="skills-block">
+        <div class="skill-row">
+          <span class="skill-name">AutoCAD</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+          <span class="skill-level">●●●</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Revit</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:55%"></div></div>
+          <span class="skill-level">●●○</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">SketchUp</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:45%"></div></div>
+          <span class="skill-level">●●○</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Doc. Técnica</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+          <span class="skill-level">●●●</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Replanteo</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+          <span class="skill-level">●●●</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="section-inner">
+    <div class="section-label">Proyectos</div>
+    <h2>Cooperativas de Vivienda</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="corner-accent tl"></div><div class="corner-accent br"></div>
+        <div class="project-img">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#1E90FF" stroke-width="1"><rect x="4" y="10" width="40" height="30"/><line x1="4" y1="18" x2="44" y2="18"/><line x1="4" y1="26" x2="44" y2="26"/><line x1="4" y1="34" x2="44" y2="34"/><line x1="14" y1="10" x2="14" y2="40"/><line x1="24" y1="10" x2="24" y2="40"/><line x1="34" y1="10" x2="34" y2="40"/></svg>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Cooperativa · Palamós</div>
+          <div class="project-name">Fase II Palamós</div>
+          <div class="project-desc">Edificio residencial en cooperativa. Elaboración de proyecto básico y ejecutivo: plantas, alzados, secciones, cotas y replanteo de estructura.</div>
+          <div class="project-tools"><span class="tool-tag">AutoCAD</span><span class="tool-tag">Proyecto básico</span><span class="tool-tag">Ejecutivo</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="corner-accent tl"></div><div class="corner-accent br"></div>
+        <div class="project-img">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#1E90FF" stroke-width="1"><rect x="4" y="10" width="40" height="30"/><line x1="4" y1="18" x2="44" y2="18"/><line x1="4" y1="26" x2="44" y2="26"/><line x1="4" y1="34" x2="44" y2="34"/><line x1="14" y1="10" x2="14" y2="40"/><line x1="24" y1="10" x2="24" y2="40"/><line x1="34" y1="10" x2="34" y2="40"/></svg>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Cooperativa · Palamós</div>
+          <div class="project-name">Fase III Palamós</div>
+          <div class="project-desc">Edificio residencial en cooperativa. Elaboración de proyecto básico y ejecutivo: plantas, alzados, secciones, cotas y replanteo de estructura.</div>
+          <div class="project-tools"><span class="tool-tag">AutoCAD</span><span class="tool-tag">Proyecto básico</span><span class="tool-tag">Ejecutivo</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="corner-accent tl"></div><div class="corner-accent br"></div>
+        <div class="project-img">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#1E90FF" stroke-width="1"><rect x="4" y="10" width="40" height="30"/><line x1="4" y1="18" x2="44" y2="18"/><line x1="4" y1="26" x2="44" y2="26"/><line x1="4" y1="34" x2="44" y2="34"/><line x1="14" y1="10" x2="14" y2="40"/><line x1="24" y1="10" x2="24" y2="40"/><line x1="34" y1="10" x2="34" y2="40"/></svg>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Cooperativa · Palamós</div>
+          <div class="project-name">Fase IV Palamós</div>
+          <div class="project-desc">Edificio residencial en cooperativa. Elaboración de proyecto básico y ejecutivo: plantas, alzados, secciones, cotas y replanteo de estructura.</div>
+          <div class="project-tools"><span class="tool-tag">AutoCAD</span><span class="tool-tag">Proyecto básico</span><span class="tool-tag">Ejecutivo</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="corner-accent tl"></div><div class="corner-accent br"></div>
+        <div class="project-img">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#1E90FF" stroke-width="1"><rect x="4" y="10" width="40" height="30"/><line x1="4" y1="18" x2="44" y2="18"/><line x1="4" y1="26" x2="44" y2="26"/><line x1="4" y1="34" x2="44" y2="34"/><line x1="14" y1="10" x2="14" y2="40"/><line x1="24" y1="10" x2="24" y2="40"/><line x1="34" y1="10" x2="34" y2="40"/></svg>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Cooperativa · Sant Gregori</div>
+          <div class="project-name">Fase Sant Gregori</div>
+          <div class="project-desc">Edificio residencial en cooperativa. Documentación técnica completa incluyendo replanteo de pilares, huecos, perímetro y tabiquería.</div>
+          <div class="project-tools"><span class="tool-tag">AutoCAD</span><span class="tool-tag">Proyecto básico</span><span class="tool-tag">Ejecutivo</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="corner-accent tl"></div><div class="corner-accent br"></div>
+        <div class="project-img">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#1E90FF" stroke-width="1"><rect x="4" y="10" width="40" height="30"/><line x1="4" y1="18" x2="44" y2="18"/><line x1="4" y1="26" x2="44" y2="26"/><line x1="4" y1="34" x2="44" y2="34"/><line x1="14" y1="10" x2="14" y2="40"/><line x1="24" y1="10" x2="24" y2="40"/><line x1="34" y1="10" x2="34" y2="40"/></svg>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Cooperativa · Sant Gregori</div>
+          <div class="project-name">Fase Sant Gregori II</div>
+          <div class="project-desc">Segunda fase del conjunto residencial. Documentación técnica completa incluyendo replanteo de pilares, huecos, perímetro y tabiquería.</div>
+          <div class="project-tools"><span class="tool-tag">AutoCAD</span><span class="tool-tag">Proyecto básico</span><span class="tool-tag">Ejecutivo</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="corner-accent tl"></div><div class="corner-accent br"></div>
+        <div class="project-img">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#1E90FF" stroke-width="1"><rect x="4" y="10" width="40" height="30"/><line x1="4" y1="18" x2="44" y2="18"/><line x1="4" y1="26" x2="44" y2="26"/><line x1="4" y1="34" x2="44" y2="34"/><line x1="14" y1="10" x2="14" y2="40"/><line x1="24" y1="10" x2="24" y2="40"/><line x1="34" y1="10" x2="34" y2="40"/></svg>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Cooperativa · Calonge</div>
+          <div class="project-name">Fase Calonge</div>
+          <div class="project-desc">Edificio residencial en cooperativa. Documentación técnica completa incluyendo replanteo de pilares, huecos, perímetro y tabiquería.</div>
+          <div class="project-tools"><span class="tool-tag">AutoCAD</span><span class="tool-tag">Proyecto básico</span><span class="tool-tag">Ejecutivo</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="section-inner">
+    <div class="section-label">Contacto</div>
+    <h2>Hablemos</h2>
+    <div class="contact-row">
+      <div class="contact-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="1" y="3" width="14" height="10" rx="1"/><path d="M1 4l7 5 7-5"/></svg>
+      </div>
+      crisluft47@gmail.com
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 — Christian Luft · Delineante Proyectista</footer>
+
+</body>
+</html>
